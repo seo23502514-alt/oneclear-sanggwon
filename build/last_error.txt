@@ -1,8 +1,8 @@
-다시 시도 1 https://www.data.go.kr/data/15083033/fileData.do HTTPSConnectionPool(host='www.data.go.kr', port=443): Max retries exceeded with url: /data/15083033/fileData.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.data.go.kr', port=443) at 0x724da8697260>, 'Connection to www.data.go.kr timed out. (connect timeout=60)'))
-다시 시도 2 https://www.data.go.kr/data/15083033/fileData.do HTTPSConnectionPool(host='www.data.go.kr', port=443): Max retries exceeded with url: /data/15083033/fileData.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.data.go.kr', port=443) at 0x724da8697320>, 'Connection to www.data.go.kr timed out. (connect timeout=60)'))
-다시 시도 3 https://www.data.go.kr/data/15083033/fileData.do HTTPSConnectionPool(host='www.data.go.kr', port=443): Max retries exceeded with url: /data/15083033/fileData.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.data.go.kr', port=443) at 0x724da86976b0>, 'Connection to www.data.go.kr timed out. (connect timeout=60)'))
+다시 시도 1 https://www.data.go.kr/data/15083033/fileData.do HTTPSConnectionPool(host='www.data.go.kr', port=443): Max retries exceeded with url: /data/15083033/fileData.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.data.go.kr', port=443) at 0x7ffaf8ef59d0>, 'Connection to www.data.go.kr timed out. (connect timeout=60)'))
+다시 시도 2 https://www.data.go.kr/data/15083033/fileData.do HTTPSConnectionPool(host='www.data.go.kr', port=443): Max retries exceeded with url: /data/15083033/fileData.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.data.go.kr', port=443) at 0x7ffaf8896930>, 'Connection to www.data.go.kr timed out. (connect timeout=60)'))
+다시 시도 3 https://www.data.go.kr/data/15083033/fileData.do HTTPSConnectionPool(host='www.data.go.kr', port=443): Max retries exceeded with url: /data/15083033/fileData.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.data.go.kr', port=443) at 0x7ffaf8896a20>, 'Connection to www.data.go.kr timed out. (connect timeout=60)'))
 Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 239, in _new_conn
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 252, in _new_conn
     sock = connection.create_connection(
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/connection.py", line 85, in create_connection
@@ -14,21 +14,21 @@ TimeoutError: timed out
 The above exception was the direct cause of the following exception:
 
 Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 783, in urlopen
     response = self._make_request(
                ^^^^^^^^^^^^^^^^^^^
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 494, in _make_request
     raise new_e
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 470, in _make_request
     self._validate_conn(conn)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1115, in _validate_conn
     conn.connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 827, in connect
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 853, in connect
     self.sock = sock = self._new_conn()
                        ^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 248, in _new_conn
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 261, in _new_conn
     raise ConnectTimeoutError(
-urllib3.exceptions.ConnectTimeoutError: (<HTTPSConnection(host='www.data.go.kr', port=443) at 0x724da8697950>, 'Connection to www.data.go.kr timed out. (connect timeout=60)')
+urllib3.exceptions.ConnectTimeoutError: (<HTTPSConnection(host='www.data.go.kr', port=443) at 0x7ffaf8896c60>, 'Connection to www.data.go.kr timed out. (connect timeout=60)')
 
 The above exception was the direct cause of the following exception:
 
@@ -36,13 +36,13 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
     resp = conn.urlopen(
            ^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 837, in urlopen
     retries = retries.increment(
               ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/retry.py", line 555, in increment
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/retry.py", line 564, in increment
     raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.data.go.kr', port=443): Max retries exceeded with url: /data/15083033/fileData.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.data.go.kr', port=443) at 0x724da8697950>, 'Connection to www.data.go.kr timed out. (connect timeout=60)'))
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.data.go.kr', port=443): Max retries exceeded with url: /data/15083033/fileData.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.data.go.kr', port=443) at 0x7ffaf8896c60>, 'Connection to www.data.go.kr timed out. (connect timeout=60)'))
 
 During handling of the above exception, another exception occurred:
 
@@ -67,5 +67,5 @@ Traceback (most recent call last):
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py", line 717, in send
     raise ConnectTimeout(e, request=request)
-requests.exceptions.ConnectTimeout: HTTPSConnectionPool(host='www.data.go.kr', port=443): Max retries exceeded with url: /data/15083033/fileData.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.data.go.kr', port=443) at 0x724da8697950>, 'Connection to www.data.go.kr timed out. (connect timeout=60)'))
-Fri Nov 20 19:51:11 UTC 2026
+requests.exceptions.ConnectTimeout: HTTPSConnectionPool(host='www.data.go.kr', port=443): Max retries exceeded with url: /data/15083033/fileData.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.data.go.kr', port=443) at 0x7ffaf8896c60>, 'Connection to www.data.go.kr timed out. (connect timeout=60)'))
+Thu Dec 17 17:52:33 UTC 2026
