@@ -44,8 +44,9 @@ if os.path.exists(wf):
     for l in L[1:]:
         if not l: continue
         sd, sg, dn, w, c = l.split('\t')
-        by[(_n(sg), _n(dn))].append((sd, int(w)))
-        for k in skeys(sd): bys[(k, _n(dn))].append((sd, int(w)))
+        workers = int(w) if w else None
+        by[(_n(sg), _n(dn))].append((sd, workers))
+        for k in skeys(sd): bys[(k, _n(dn))].append((sd, workers))
     for d in D:
         sd = sidos[d[1]]
         c = by.get((_n(d[2]), _n(d[3])), [])
@@ -53,7 +54,7 @@ if os.path.exists(wf):
         if not c:  # 구가 새로 생기거나 이름이 바뀐 곳: 같은 시·도 안에서 동 이름이 하나뿐이면 맞춘다
             c = list({x for k in skeys(sd) for x in bys.get((k, _n(d[3])), [])})
         d.append(c[0][1] if len(c) == 1 else None)
-        if len(c) == 1: wmatch += 1
+        wmatch += d[-1] is not None
 else:
     try:
         old = json.load(open(os.path.join(os.path.dirname(stf), 'dongs.json'), encoding='utf-8'))
