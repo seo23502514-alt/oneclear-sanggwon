@@ -198,6 +198,13 @@ def latest_population():
         if out: return f'{yy}-{mm:02d}', out
     raise RuntimeError('주민등록 인구 통계를 받지 못했습니다')
 
+def sgis_count(value):
+    """Parse an observed non-negative count; missing is not zero."""
+    raw = str(value).strip() if value is not None else ''
+    if not re.fullmatch(r'[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+', raw):
+        return ''
+    return str(int(raw.replace(',', '')))
+
 def fetch_workers(out):
     """통계청 SGIS 사업체통계: 전국 읍면동별 종사자 수(최신 연도). 키가 없거나 실패하면 None (이전 값 유지)."""
     key, sec = os.environ.get('SGIS_KEY', ''), os.environ.get('SGIS_SECRET', '')
@@ -220,10 +227,19 @@ def fetch_workers(out):
             sidos = get(year=str(y))
             if sidos: year = y; break
         lines = []
+        missing_workers = missing_companies = 0
         for sd in sidos:
             sggs = {x['adm_cd']: x['adm_nm'] for x in get(year=str(year), adm_cd=sd['adm_cd'], low_search='1')}
             for x in get(year=str(year), adm_cd=sd['adm_cd'], low_search='2'):
-                lines.append('\t'.join([sd['adm_nm'], sggs.get(x['adm_cd'][:5], ''), x['adm_nm'], str(int(x['tot_worker'] or 0)), str(int(x['corp_cnt'] or 0))]))
+                workers = sgis_count(x.get('tot_worker'))
+                companies = sgis_count(x.get('corp_cnt'))
+                missing_workers += not workers
+                missing_companies += not companies
+                lines.append('\t'.join([sd['adm_nm'], sggs.get(x['adm_cd'][:5], ''), x['adm_nm'], workers, companies]))
+        print(f'SGIS {year}: 전체 {len(lines)}곳, 종사자 수 결측 {missing_workers}곳, 사업체 수 결측 {missing_companies}곳', flush=True)
+        if len(lines) == missing_workers:
+            print('SGIS 유효한 종사자 수 없음: 이전 값 유지', flush=True)
+            return None
         open(f'{out}/workers.txt', 'w', encoding='utf-8').write(f'{year}\n' + '\n'.join(lines))
         print('종사자 수', year, len(lines), '곳', flush=True)
         return year
