@@ -1,6 +1,6 @@
-다시 시도 1 https://www.data.go.kr/data/15083033/fileData.do HTTPSConnectionPool(host='www.data.go.kr', port=443): Max retries exceeded with url: /data/15083033/fileData.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.data.go.kr', port=443) at 0x7ffaf8ef59d0>, 'Connection to www.data.go.kr timed out. (connect timeout=60)'))
-다시 시도 2 https://www.data.go.kr/data/15083033/fileData.do HTTPSConnectionPool(host='www.data.go.kr', port=443): Max retries exceeded with url: /data/15083033/fileData.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.data.go.kr', port=443) at 0x7ffaf8896930>, 'Connection to www.data.go.kr timed out. (connect timeout=60)'))
-다시 시도 3 https://www.data.go.kr/data/15083033/fileData.do HTTPSConnectionPool(host='www.data.go.kr', port=443): Max retries exceeded with url: /data/15083033/fileData.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.data.go.kr', port=443) at 0x7ffaf8896a20>, 'Connection to www.data.go.kr timed out. (connect timeout=60)'))
+다시 시도 1 https://www.data.go.kr/data/15083033/fileData.do HTTPSConnectionPool(host='www.data.go.kr', port=443): Max retries exceeded with url: /data/15083033/fileData.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.data.go.kr', port=443) at 0x7fbc77b83e30>, 'Connection to www.data.go.kr timed out. (connect timeout=60)'))
+다시 시도 2 https://www.data.go.kr/data/15083033/fileData.do HTTPSConnectionPool(host='www.data.go.kr', port=443): Max retries exceeded with url: /data/15083033/fileData.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.data.go.kr', port=443) at 0x7fbc76a971d0>, 'Connection to www.data.go.kr timed out. (connect timeout=60)'))
+다시 시도 3 https://www.data.go.kr/data/15083033/fileData.do HTTPSConnectionPool(host='www.data.go.kr', port=443): Max retries exceeded with url: /data/15083033/fileData.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.data.go.kr', port=443) at 0x7fbc76a974d0>, 'Connection to www.data.go.kr timed out. (connect timeout=60)'))
 Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 252, in _new_conn
     sock = connection.create_connection(
@@ -28,7 +28,7 @@ Traceback (most recent call last):
                        ^^^^^^^^^^^^^^^^
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 261, in _new_conn
     raise ConnectTimeoutError(
-urllib3.exceptions.ConnectTimeoutError: (<HTTPSConnection(host='www.data.go.kr', port=443) at 0x7ffaf8896c60>, 'Connection to www.data.go.kr timed out. (connect timeout=60)')
+urllib3.exceptions.ConnectTimeoutError: (<HTTPSConnection(host='www.data.go.kr', port=443) at 0x7fbc76a97710>, 'Connection to www.data.go.kr timed out. (connect timeout=60)')
 
 The above exception was the direct cause of the following exception:
 
@@ -42,12 +42,12 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/retry.py", line 564, in increment
     raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.data.go.kr', port=443): Max retries exceeded with url: /data/15083033/fileData.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.data.go.kr', port=443) at 0x7ffaf8896c60>, 'Connection to www.data.go.kr timed out. (connect timeout=60)'))
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.data.go.kr', port=443): Max retries exceeded with url: /data/15083033/fileData.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.data.go.kr', port=443) at 0x7fbc76a97710>, 'Connection to www.data.go.kr timed out. (connect timeout=60)'))
 
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/runner/work/oneclear-sanggwon/oneclear-sanggwon/scripts/fetch_data.py", line 234, in <module>
+  File "/home/runner/work/oneclear-sanggwon/oneclear-sanggwon/scripts/fetch_data.py", line 250, in <module>
     ver, atch, sn, nm = latest_store_version()
                         ^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/oneclear-sanggwon/oneclear-sanggwon/scripts/fetch_data.py", line 25, in latest_store_version
@@ -67,5 +67,5 @@ Traceback (most recent call last):
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py", line 717, in send
     raise ConnectTimeout(e, request=request)
-requests.exceptions.ConnectTimeout: HTTPSConnectionPool(host='www.data.go.kr', port=443): Max retries exceeded with url: /data/15083033/fileData.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.data.go.kr', port=443) at 0x7ffaf8896c60>, 'Connection to www.data.go.kr timed out. (connect timeout=60)'))
-Thu Dec 17 17:52:33 UTC 2026
+requests.exceptions.ConnectTimeout: HTTPSConnectionPool(host='www.data.go.kr', port=443): Max retries exceeded with url: /data/15083033/fileData.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.data.go.kr', port=443) at 0x7fbc76a97710>, 'Connection to www.data.go.kr timed out. (connect timeout=60)'))
+Sat Dec 19 02:42:26 UTC 2026
